@@ -1,0 +1,87 @@
+{% extends 'habits/base.html' %}
+
+{% block content %}
+<div class="panel">
+    <div style="display:flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px;">
+        <div>
+            <h2>Daily score</h2>
+            <p class="muted">Habits completed each day over the last 30 days.</p>
+        </div>
+        <span class="summary-pill">
+            <span class="material-symbols-rounded" aria-hidden="true">done_all</span>
+            {{ total_completed }} total completions
+        </span>
+    </div>
+    <div class="score-summary">
+        <span><strong>{{ average }}</strong> average per day</span>
+        <span class="chart-key"><span></span> Daily completed habits</span>
+    </div>
+    <div class="chart-area">
+        <div class="chart-scale {% if scale_values|length == 1 %}single{% endif %}">
+            {% for value in scale_values %}
+            <div>{{ value }}</div>
+            {% endfor %}
+        </div>
+        <div class="chart-grid scroll-to-latest">
+            {% for item in daily_counts %}
+            <div class="chart-column">
+                <div class="bar-outer">
+                    <div class="chart-bar" style="height: {{ item.percent }}%;"></div>
+                </div>
+                <div class="bar-label">{{ item.label }}</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="habit-heatmap">
+        <div class="heatmap-header">
+            <div>
+                <h3>Habit history</h3>
+                <p class="muted">Last 30 days by habit.</p>
+            </div>
+            <span class="chart-key"><span></span> Completed</span>
+        </div>
+        {% if habit_grid %}
+        <div class="heatmap-scroll scroll-to-latest" aria-label="Habit completions for the last 30 days">
+            <div class="heatmap-grid">
+                {% for day in day_labels %}
+                {% if day.starts_month %}
+                <div class="heatmap-divider" style="--day-index: {{ day.index }};"></div>
+                {% endif %}
+                {% endfor %}
+                <div class="heatmap-corner"></div>
+                {% for day in day_labels %}
+                <div class="heatmap-month-label {% if day.starts_month %}month-start{% endif %}">{{ day.month_label }}</div>
+                {% endfor %}
+                <div class="heatmap-corner"></div>
+                {% for day in day_labels %}
+                <div class="heatmap-day-label {% if day.starts_month %}month-start{% endif %}" title="{{ day.full_label }}">{{ day.label }}</div>
+                {% endfor %}
+                {% for row in habit_grid %}
+                <div class="heatmap-habit-name" title="{{ row.habit.name }}">{{ row.habit.name }}</div>
+                {% for cell in row.cells %}
+                <div
+                    class="heatmap-cell {% if cell.completed %}completed{% endif %} {% if cell.starts_month %}month-start{% endif %}"
+                    title="{{ row.habit.name }} · {{ cell.label }} · {% if cell.completed %}Completed{% else %}Not completed{% endif %}"
+                    aria-label="{{ row.habit.name }} {{ cell.label }} {% if cell.completed %}completed{% else %}not completed{% endif %}"
+                ></div>
+                {% endfor %}
+                {% endfor %}
+            </div>
+        </div>
+        {% else %}
+        <div class="alert">No habits yet. Add a habit to build your 30-day history.</div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    window.addEventListener('load', () => {
+        document.querySelectorAll('.scroll-to-latest').forEach((element) => {
+            element.scrollLeft = element.scrollWidth;
+        });
+    });
+</script>
+{% endblock %}

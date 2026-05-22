@@ -1,0 +1,23 @@
+{% extends 'habits/base.html' %}
+{% load socialaccount %}
+
+{% block content %}
+<div class="login-panel">
+    <div class="hero-card">
+        <div style="display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom: 18px;">
+            <div class="brand" style="margin: 0;">
+                <span class="brand-mark material-symbols-rounded" aria-hidden="true">task_alt</span>
+                HabitFlow
+            </div>
+            <span class="small-badge" style="margin-top: 6px;">Launch your streak</span>
+        </div>
+        <h1>Welcome to HabitFlow</h1>
+        <p>Track your daily habits with simple streak insights and a clean Google-powered sign in.</p>
+        <a class="button google-button" href="{% provider_login_url 'google' process='login' %}">
+            <span class="google-badge">G</span>
+            Continue with Google
+        </a>
+        <p class="small-text">No password required. Sign in with Google and start tracking today.</p>
+    </div>
+</div>
+{% endblock %}

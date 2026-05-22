@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+build/
+dist/
+*.egg-info/
+
+# Django
+*.log
+db.sqlite3
+*.sqlite3
+*.sqlite
+media/
+staticfiles/
+
+# Environments and secrets
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+env/
+ENV/
+client_secret_*.json
+credentials*.json
+service-account*.json
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.dump
+*.sql
+.env.example
+
+# Editors and OS files
+.DS_Store
+.vscode/
+.idea/
+temp/
+
+# Test and coverage output
+.coverage
+htmlcov/
+.pytest_cache/

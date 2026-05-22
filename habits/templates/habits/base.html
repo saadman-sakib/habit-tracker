@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HabitFlow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0,0&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: #f6f7f9;
+            --surface: rgba(255, 255, 255, 0.92);
+            --surface-high: #fdfefe;
+            --surface-higher: #edf1f6;
+            --surface-soft: #f1f4f8;
+            --text: #172033;
+            --muted: #667085;
+            --accent: #276ef1;
+            --accent-strong: #1459d9;
+            --accent-soft: rgba(39, 110, 241, 0.1);
+            --border: #d9dee8;
+            --danger: #c7362f;
+            --success: #0b8f70;
+            --shadow: 0 18px 50px rgba(28, 39, 57, 0.12);
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Inter, system-ui, sans-serif;
+            background:
+                linear-gradient(180deg, rgba(39, 110, 241, 0.08), transparent 280px),
+                var(--bg);
+            color: var(--text);
+        }
+        a { color: inherit; text-decoration: none; }
+        button, input { font: inherit; }
+        h1, h2, h3, p { margin: 0; letter-spacing: 0; }
+        h1 { font-size: clamp(2.4rem, 7vw, 4.2rem); line-height: 0.95; }
+        h2 { font-size: clamp(1.35rem, 2.3vw, 1.9rem); line-height: 1.15; }
+        .material-symbols-rounded {
+            direction: ltr;
+            display: inline-flex;
+            font-family: 'Material Symbols Rounded';
+            font-size: 1.25rem;
+            font-style: normal;
+            font-weight: normal;
+            line-height: 1;
+            text-transform: none;
+            white-space: nowrap;
+            word-wrap: normal;
+        }
+        .page { max-width: 1060px; margin: 0 auto; padding: 28px 18px 48px; }
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 18px;
+            margin-bottom: 18px;
+        }
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--accent);
+            font-size: 0.82rem;
+            font-weight: 800;
+            letter-spacing: 0;
+            text-transform: uppercase;
+        }
+        .brand-mark {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+        .nav {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 14px;
+            padding: 6px;
+            border-radius: 8px;
+            background: var(--surface);
+            box-shadow: var(--shadow);
+        }
+        .nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 36px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            color: var(--muted);
+            font-weight: 750;
+        }
+        .nav a:hover { background: var(--surface-higher); color: var(--text); }
+        .nav a.active { background: var(--text); color: #ffffff; }
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 42px;
+            border: 0;
+            border-radius: 8px;
+            padding: 0 16px;
+            background: var(--accent);
+            color: #ffffff;
+            cursor: pointer;
+            font-weight: 800;
+        }
+        .button:hover { background: var(--accent-strong); }
+        .button:disabled { cursor: progress; opacity: 0.7; }
+        .button:focus-visible, .input-field:focus { outline: none; box-shadow: 0 0 0 3px rgba(39, 110, 241, 0.24); }
+        .button.secondary { background: var(--text); color: #ffffff; }
+        .button.secondary:hover { background: #26324a; }
+        .button.success { background: var(--success); color: #ffffff; }
+        .button.success:hover { background: #08765d; }
+        .button.danger { background: #f3d7d5; color: var(--danger); }
+        .button.danger:hover { background: #edcbc8; }
+        .panel {
+            background: var(--surface);
+            border-radius: 8px;
+            padding: 18px;
+            box-shadow: var(--shadow);
+        }
+        .grid { display: grid; gap: 18px; }
+        .muted { color: var(--muted); }
+        .card {
+            background: var(--surface-soft);
+            border-radius: 8px;
+            padding: 16px;
+        }
+        .form-group { margin-top: 16px; }
+        .input-field {
+            width: 100%;
+            min-height: 42px;
+            padding: 0 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: #ffffff;
+            color: var(--text);
+            outline: none;
+        }
+        .input-field:focus { border-color: var(--accent); }
+        .input-field::placeholder { color: #9aa4b2; }
+        .footer-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 18px; }
+        .small-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-weight: 800;
+        }
+        .alert {
+            margin-top: 18px;
+            background: var(--surface-soft);
+            color: var(--muted);
+            border-radius: 8px;
+            padding: 16px;
+        }
+        .section-header { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+        .section-header p { margin-top: 6px; }
+        .habits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 10px;
+            align-items: start;
+            margin-top: 18px;
+        }
+        .habit-card {
+            min-width: 0;
+            min-height: 150px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 18px;
+        }
+        .habit-title {
+            overflow-wrap: anywhere;
+            font-size: 1rem;
+            font-weight: 750;
+            margin-bottom: 12px;
+        }
+        .habit-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .habit-actions .mark-form { flex: 1 1 150px; }
+        .habit-actions .mark-button { width: 100%; }
+        .habit-actions form { flex: 0 0 auto; margin: 0; }
+        .login-panel { min-height: calc(100vh - 96px); display: flex; align-items: center; justify-content: center; padding: 40px 0; }
+        .hero-card {
+            width: min(590px, 100%);
+            margin: 0 auto;
+            padding: 34px;
+            background: var(--surface);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+        .hero-card h1 { margin: 0 0 14px; font-size: clamp(2.1rem, 5vw, 3.4rem); line-height: 1.02; }
+        .hero-card p { margin: 0 auto 22px; max-width: 42rem; color: var(--muted); line-height: 1.7; }
+        .google-button {
+            width: 100%;
+            justify-content: center;
+            gap: 12px;
+            min-height: 54px;
+            padding: 0 20px;
+            border-radius: 8px;
+            background: var(--surface-soft);
+            color: #12326f;
+        }
+        .google-button:hover { background: var(--surface-higher); }
+        .google-badge { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 8px; background: #e8f0fe; color: #3367d6; font-weight: 800; }
+        .small-text { margin-top: 18px; color: var(--muted); font-size: 0.95rem; }
+        .score-summary { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-top: 12px; color: var(--muted); }
+        .summary-pill { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 14px; border-radius: 8px; background: var(--text); color: #ffffff; font-weight: 800; }
+        .chart-key { display: inline-flex; gap: 8px; align-items: center; font-size: 0.95rem; color: var(--muted); }
+        .chart-key span { width: 10px; height: 10px; border-radius: 999px; background: var(--accent); display: inline-block; }
+        .chart-area {
+            --chart-height: 210px;
+            display: grid;
+            grid-template-columns: 48px 1fr;
+            gap: 14px;
+            align-items: start;
+            overflow-x: auto;
+            padding-top: 26px;
+            padding-bottom: 16px;
+        }
+        .chart-scale {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-end;
+            height: var(--chart-height);
+            padding-right: 10px;
+            color: var(--muted);
+            font-size: 0.85rem;
+            line-height: 1;
+        }
+        .chart-scale div { transform: translateY(-50%); }
+        .chart-scale div:first-child { transform: none; }
+        .chart-scale div:last-child { transform: translateY(50%); }
+        .chart-scale.single { justify-content: flex-end; }
+        .chart-scale.single div { transform: translateY(50%); }
+        .chart-grid { display: flex; gap: 10px; align-items: flex-start; overflow-x: auto; padding-bottom: 2px; }
+        .chart-column { display: grid; grid-template-rows: var(--chart-height) auto; justify-items: center; align-items: end; min-width: 22px; }
+        .bar-outer {
+            width: 22px;
+            height: var(--chart-height);
+            background: var(--surface-higher);
+            border-radius: 8px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .chart-bar { width: 100%; background: var(--accent); border-radius: 8px 8px 0 0; transition: transform 0.2s ease; transform-origin: bottom center; }
+        .chart-bar:hover { transform: scale(1.05); }
+        .bar-label {
+            margin-top: 10px;
+            font-size: 0.72rem;
+            color: var(--muted);
+            text-align: center;
+            width: 36px;
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            line-height: 1.2;
+            white-space: nowrap;
+        }
+        .habit-heatmap { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--border); }
+        .heatmap-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+        .heatmap-header h3 { font-size: 1.1rem; line-height: 1.2; }
+        .heatmap-header p { margin-top: 8px; }
+        .heatmap-scroll { overflow-x: auto; padding-bottom: 6px; }
+        .heatmap-grid {
+            --heatmap-label-col: 180px;
+            --heatmap-cell: 18px;
+            --heatmap-gap: 6px;
+            position: relative;
+            display: grid;
+            grid-template-columns: var(--heatmap-label-col) repeat(30, var(--heatmap-cell));
+            gap: var(--heatmap-gap);
+            align-items: center;
+            min-width: max-content;
+        }
+        .heatmap-divider {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: calc(var(--heatmap-label-col) + var(--heatmap-gap) + (var(--day-index) * (var(--heatmap-cell) + var(--heatmap-gap))) - (var(--heatmap-gap) / 2));
+            z-index: 0;
+            width: 1px;
+            background: linear-gradient(180deg, transparent, rgba(39, 110, 241, 0.28) 8%, rgba(39, 110, 241, 0.28) 92%, transparent);
+            pointer-events: none;
+        }
+        .heatmap-corner { min-height: 18px; }
+        .heatmap-month-label {
+            position: relative;
+            z-index: 1;
+            min-height: 18px;
+            color: var(--accent);
+            font-size: 0.62rem;
+            font-weight: 800;
+            line-height: 1;
+            text-align: center;
+            white-space: nowrap;
+        }
+        .heatmap-day-label {
+            position: relative;
+            z-index: 1;
+            color: var(--muted);
+            font-size: 0.68rem;
+            line-height: 1;
+            text-align: center;
+        }
+        .heatmap-habit-name {
+            position: relative;
+            z-index: 1;
+            min-width: 0;
+            overflow: hidden;
+            color: var(--text);
+            font-size: 0.9rem;
+            font-weight: 750;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .heatmap-cell {
+            position: relative;
+            z-index: 1;
+            width: 18px;
+            height: 18px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            background: var(--surface-higher);
+        }
+        .heatmap-cell.completed { border-color: var(--accent); background: var(--accent); }
+        @media (max-width: 720px) {
+            .page { padding: 18px; }
+            .topbar { flex-direction: column; align-items: stretch; gap: 14px; }
+            .nav { width: 100%; justify-content: flex-start; box-shadow: none; }
+            .section-header { align-items: stretch; }
+            .section-header > * { width: 100%; }
+            .section-header .button { width: 100%; }
+            .habits-grid { grid-template-columns: 1fr; }
+            .habit-actions .mark-form { flex-basis: 100%; }
+            .habit-actions form { flex: 1 1 auto; }
+            .habit-actions form .button { width: 100%; }
+            .footer-actions .button { flex: 1 1 160px; }
+            .heatmap-grid {
+                --heatmap-label-col: 130px;
+                --heatmap-cell: 16px;
+                --heatmap-gap: 5px;
+                grid-template-columns: var(--heatmap-label-col) repeat(30, var(--heatmap-cell));
+            }
+            .heatmap-cell { width: 16px; height: 16px; border-radius: 4px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="topbar">
+            <div>
+                <div class="brand">
+                    <span class="brand-mark material-symbols-rounded" aria-hidden="true">task_alt</span>
+                    HabitFlow
+                </div>
+                {% if user.is_authenticated %}
+                <div class="nav">
+                    <a href="{% url 'home' %}" class="{% if request.path == '/home/' %}active{% endif %}">Home</a>
+                    <a href="{% url 'score' %}" class="{% if request.path == '/score/' %}active{% endif %}">Score</a>
+                    <a href="{% url 'habits' %}" class="{% if request.path == '/habits/' %}active{% endif %}">Habits</a>
+                </div>
+                {% endif %}
+            </div>
+            {% if user.is_authenticated %}
+            <a class="button danger" href="{% url 'account_logout' %}">
+                <span class="material-symbols-rounded" aria-hidden="true">logout</span>
+                Logout
+            </a>
+            {% endif %}
+        </div>
+        {% block content %}{% endblock %}
+    </div>
+    <script>
+        function getCookie(name) {
+            const value = `; ${document.cookie}`;
+            const parts = value.split(`; ${name}=`);
+            if (parts.length === 2) return parts.pop().split(';').shift();
+        }
+        const csrftoken = getCookie('csrftoken');
+
+        async function postJson(url, data) {
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': csrftoken,
+                },
+                body: JSON.stringify(data || {}),
+            });
+            return await response.json();
+        }
+    </script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

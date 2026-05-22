@@ -1,0 +1,67 @@
+{% extends 'habits/base.html' %}
+
+{% block content %}
+<div class="panel">
+    <div class="section-header">
+        <div>
+            <h2>Habits</h2>
+            <p class="muted">Manage your daily habits and mark them complete for today.</p>
+        </div>
+        <button type="button" class="button" onclick="toggleAddForm()">
+            <span class="material-symbols-rounded" aria-hidden="true">add</span>
+            Add a habit
+        </button>
+    </div>
+    <div id="addForm" class="panel" style="margin-top: 20px; display: none;">
+        <form method="post" action="{% url 'add_habit' %}">
+            {% csrf_token %}
+            {{ form.name }}
+            <div class="footer-actions">
+                <button class="button" type="submit">Save habit</button>
+                <button type="button" class="button secondary" onclick="toggleAddForm()">Cancel</button>
+            </div>
+        </form>
+    </div>
+    {% if habits %}
+    <div class="habits-grid">
+        {% for habit in habits %}
+        <div class="card habit-card">
+            <div>
+                <div class="habit-title">{{ habit.name }}</div>
+                <div class="small-badge">
+                    <span class="material-symbols-rounded" aria-hidden="true">local_fire_department</span>
+                    {{ habit.current_streak }} days
+                </div>
+            </div>
+            <div class="habit-actions">
+                <form class="mark-form" method="post" action="{% url 'toggle_habit' habit.id %}">
+                    {% csrf_token %}
+                    <button class="button mark-button {% if habit.is_completed_today %}secondary{% else %}success{% endif %}" type="submit">
+                        <span class="material-symbols-rounded" aria-hidden="true">{% if habit.is_completed_today %}check_circle{% else %}today{% endif %}</span>
+                        {% if habit.is_completed_today %}Completed{% else %}Mark today{% endif %}
+                    </button>
+                </form>
+                <form method="post" action="{% url 'delete_habit' habit.id %}">
+                    {% csrf_token %}
+                    <button class="button secondary" type="submit" style="padding: 10px 12px;" aria-label="Delete {{ habit.name }}">
+                        <span class="material-symbols-rounded" aria-hidden="true">delete</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="alert" style="margin-top: 20px;">No habits yet. Add a new habit to start tracking your streaks.</div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function toggleAddForm() {
+        const panel = document.getElementById('addForm');
+        panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+    }
+</script>
+{% endblock %}
